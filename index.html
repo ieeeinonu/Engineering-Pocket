@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Pocket - All-in-One Engineering Toolkit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --card-1: #3498db;
+            --card-2: #2ecc71;
+            --card-3: #e74c3c;
+            --card-4: #f39c12;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content img {
+            height: 60px;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--card-color);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tool-card.calculations {
+            --card-color: var(--card-1);
+        }
+
+        .tool-card.tables {
+            --card-color: var(--card-2);
+        }
+
+        .tool-card.practical {
+            --card-color: var(--card-3);
+        }
+
+        .tool-card.formulas {
+            --card-color: var(--card-4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+            color: var(--card-color);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .card-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .card-item {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .workspace {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .workspace-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .workspace-content {
+            padding: 10px 0;
+        }
+
+        .tool-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .tool-option {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .tool-option:hover {
+            background: #e0e0e0;
+        }
+
+        .tool-option.active {
+            border-color: var(--secondary);
+            background: #e3f2fd;
+        }
+
+        .calculator {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            border-left: 4px solid var(--success);
+        }
+
+        .result h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .material-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .material-table th,
+        .material-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .material-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .material-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .formula-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .formula-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .formula-item h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .formula-item p {
+            margin: 5px 0;
+        }
+
+        .beam-visualization {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .beam-diagram {
+            height: 100px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            margin: 10px 0;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .support {
+            position: absolute;
+            bottom: -10px;
+            width: 20px;
+            height: 10px;
+            background: #e74c3c;
+        }
+
+        .support.left {
+            left: 0;
+        }
+
+        .support.right {
+            right: 0;
+        }
+
+        .load {
+            position: absolute;
+            top: -20px;
+            width: 4px;
+            height: 20px;
+            background: #2c3e50;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.7;
+        }
+
+        .screw-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .screw-table th,
+        .screw-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .screw-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="./logos1.jpeg" alt="Engineering Pocket Logo">
+                <div class="header-text">
+                    <h1>Engineering Pocket</h1>
+                    <p class="subtitle">All-in-One Engineering Toolkit</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="tools-grid">
+                <div class="tool-card calculations" onclick="showCategory('calculations')">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="card-title">Calculation Tools</div>
+                    </div>
+                    <p>Unit converters, cross-section calculations, stress-strain analysis</p>
+                    <div class="card-items">
+                        <span class="card-item">Unit Converter</span>
+                        <span class="card-item">Beam Calculator</span>
+                        <span class="card-item">Stress Analysis</span>
+                    </div>
+                </div>
+
+                <div class="tool-card tables" onclick="showCategory('tables')">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <div class="card-title">Technical Tables</div>
+                    </div>
+                    <p>Material properties, standard profiles, bolt and nut tables</p>
+                    <div class="card-items">
+                        <span class="card-item">Material Properties</span>
+                        <span class="card-item">Steel Profiles</span>
+                        <span class="card-item">Bolt Tables</span>
+                    </div>
+                </div>
+
+                <div class="tool-card practical" onclick="showCategory('practical')">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="card-title">Practical Tools</div>
+                    </div>
+                    <p>Screwdriver compatibility, unit conversions, cable calculations</p>
+                    <div class="card-items">
+                        <span class="card-item">Screwdriver Match</span>
+                        <span class="card-item">Wrench Conversion</span>
+                        <span class="card-item">Cable Calculator</span>
+                    </div>
+                </div>
+
+                <div class="tool-card formulas" onclick="showCategory('formulas')">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-square-root-alt"></i>
+                        </div>
+                        <div class="card-title">Engineering Formulas</div>
+                    </div>
+                    <p>Strength, thermodynamics, electricity, fluid mechanics formulas</p>
+                    <div class="card-items">
+                        <span class="card-item">Strength Formulas</span>
+                        <span class="card-item">Thermodynamics</span>
+                        <span class="card-item">Electrical Formulas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-header">
+                    <div class="workspace-title" id="workspaceTitle">Select a Category</div>
+                </div>
+                <div class="workspace-content">
+                    <div id="defaultView">
+                        <p>Please select a category from the left to access engineering tools.</p>
+                        <p>Each category contains specialized tools and calculators for various engineering tasks.</p>
+                    </div>
+
+                    <!-- Calculation Tools -->
+                    <div id="calculationsView" class="hidden">
+                        <div class="tool-selector">
+                            <div class="tool-option active" onclick="showTool('unitConverter')">Unit Converter</div>
+                            <div class="tool-option" onclick="showTool('beamCalculator')">Beam Calculator</div>
+                            <div class="tool-option" onclick="showTool('stressAnalysis')">Stress Analysis</div>
+                        </div>
+
+                        <div id="unitConverter" class="tool-content">
+                            <h3>Unit Converter</h3>
+                            <div class="calculator">
+                                <div class="input-group">
+                                    <label for="conversionType">Conversion Type</label>
+                                    <select id="conversionType">
+                                        <option value="length">Length</option>
+                                        <option value="area">Area</option>
+                                        <option value="volume">Volume</option>
+                                        <option value="temperature">Temperature</option>
+                                        <option value="pressure">Pressure</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="fromValue">From</label>
+                                    <input type="number" id="fromValue" placeholder="Enter value">
+                                </div>
+                                <div class="input-group">
+                                    <label for="fromUnit">From Unit</label>
+                                    <select id="fromUnit"></select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="toUnit">To Unit</label>
+                                    <select id="toUnit"></select>
+                                </div>
+                                <button onclick="convertUnits()">Convert</button>
+                                <div class="result">
+                                    <h3>Result:</h3>
+                                    <p id="conversionResult">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="beamCalculator" class="tool-content hidden">
+                            <h3>Beam Calculator</h3>
+                            <p>Calculate beam deflection and stress under load.</p>
+                            <div class="calculator">
+                                <div class="input-group">
+                                    <label for="beamLength">Beam Length (m)</label>
+                                    <input type="number" id="beamLength" value="5" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="beamLoad">Load (kN)</label>
+                                    <input type="number" id="beamLoad" value="10" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="beamMaterial">Material</label>
+                                    <select id="beamMaterial">
+                                        <option value="steel">Steel (E=200 GPa)</option>
+                                        <option value="aluminum">Aluminum (E=69 GPa)</option>
+                                        <option value="concrete">Concrete (E=30 GPa)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="beamSection">Cross Section</label>
+                                    <select id="beamSection">
+                                        <option value="rectangle">Rectangle</option>
+                                        <option value="circle">Circle</option>
+                                        <option value="ipe">I-Beam</option>
+                                    </select>
+                                </div>
+                                <button onclick="calculateBeam()">Calculate</button>
+                                <div class="result">
+                                    <h3>Results:</h3>
+                                    <p id="beamDeflection">Deflection: -</p>
+                                    <p id="beamStress">Max Stress: -</p>
+                                    <p id="beamSafety">Safety Factor: -</p>
+                                </div>
+                            </div>
+                            <div class="beam-visualization">
+                                <h4>Beam Visualization</h4>
+                                <div class="beam-diagram">
+                                    <div class="support left"></div>
+                                    <div class="support right"></div>
+                                    <div class="load"></div>
+                                </div>
+                                <p>Simply Supported Beam with Central Load</p>
+                            </div>
+                        </div>
+
+                        <div id="stressAnalysis" class="tool-content hidden">
+                            <h3>Stress Analysis</h3>
+                            <p>Analyze stress and strain in materials.</p>
+                            <div class="calculator">
+                                <div class="input-group">
+                                    <label for="forceInput">Force (N)</label>
+                                    <input type="number" id="forceInput" value="1000">
+                                </div>
+                                <div class="input-group">
+                                    <label for="areaInput">Cross-sectional Area (mm²)</label>
+                                    <input type="number" id="areaInput" value="100">
+                                </div>
+                                <div class="input-group">
+                                    <label for="materialStrength">Material Yield Strength (MPa)</label>
+                                    <input type="number" id="materialStrength" value="250">
+                                </div>
+                                <button onclick="calculateStress()">Calculate Stress</button>
+                                <div class="result">
+                                    <h3>Stress Analysis Results:</h3>
+                                    <p id="stressResult">Stress: -</p>
+                                    <p id="strainResult">Strain: -</p>
+                                    <p id="safetyResult">Safety Factor: -</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Tables -->
+                    <div id="tablesView" class="hidden">
+                        <div class="tool-selector">
+                            <div class="tool-option active" onclick="showTool('materialProperties')">Material Properties
+                            </div>
+                            <div class="tool-option" onclick="showTool('steelProfiles')">Steel Profiles</div>
+                            <div class="tool-option" onclick="showTool('boltTables')">Bolt Tables</div>
+                        </div>
+
+                        <div id="materialProperties" class="tool-content">
+                            <h3>Material Properties</h3>
+                            <table class="material-table">
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Density (kg/m³)</th>
+                                        <th>Young's Modulus (GPa)</th>
+                                        <th>Yield Strength (MPa)</th>
+                                        <th>Thermal Expansion (10⁻⁶/°C)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Mild Steel</td>
+                                        <td>7850</td>
+                                        <td>200</td>
+                                        <td>250</td>
+                                        <td>12</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aluminum 6061</td>
+                                        <td>2700</td>
+                                        <td>69</td>
+                                        <td>276</td>
+                                        <td>23</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stainless Steel 304</td>
+                                        <td>8000</td>
+                                        <td>193</td>
+                                        <td>215</td>
+                                        <td>17</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Copper</td>
+                                        <td>8960</td>
+                                        <td>110</td>
+                                        <td>70</td>
+                                        <td>17</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Concrete</td>
+                                        <td>2400</td>
+                                        <td>30</td>
+                                        <td>30</td>
+                                        <td>10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="steelProfiles" class="tool-content hidden">
+                            <h3>Steel Profiles - I-Beams</h3>
+                            <table class="material-table">
+                                <thead>
+                                    <tr>
+                                        <th>Profile</th>
+                                        <th>Height (mm)</th>
+                                        <th>Width (mm)</th>
+                                        <th>Weight (kg/m)</th>
+                                        <th>Area (cm²)</th>
+                                        <th>Ixx (cm⁴)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>IPE 80</td>
+                                        <td>80</td>
+                                        <td>46</td>
+                                        <td>6.0</td>
+                                        <td>7.64</td>
+                                        <td>80.1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IPE 100</td>
+                                        <td>100</td>
+                                        <td>55</td>
+                                        <td>8.1</td>
+                                        <td>10.3</td>
+                                        <td>171</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IPE 120</td>
+                                        <td>120</td>
+                                        <td>64</td>
+                                        <td>10.4</td>
+                                        <td>13.2</td>
+                                        <td>318</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IPE 140</td>
+                                        <td>140</td>
+                                        <td>73</td>
+                                        <td>12.9</td>
+                                        <td>16.4</td>
+                                        <td>541</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IPE 160</td>
+                                        <td>160</td>
+                                        <td>82</td>
+                                        <td>15.8</td>
+                                        <td>20.1</td>
+                                        <td>869</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="boltTables" class="tool-content hidden">
+                            <h3>Bolt Torque Specifications</h3>
+                            <table class="material-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bolt Size</th>
+                                        <th>Thread Pitch</th>
+                                        <th>Tightening Torque (Nm)</th>
+                                        <th>Proof Load (kN)</th>
+                                        <th>Tensile Stress Area (mm²)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>M6</td>
+                                        <td>1.0</td>
+                                        <td>10</td>
+                                        <td>6.72</td>
+                                        <td>20.1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M8</td>
+                                        <td>1.25</td>
+                                        <td>25</td>
+                                        <td>11.6</td>
+                                        <td>36.6</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M10</td>
+                                        <td>1.5</td>
+                                        <td>50</td>
+                                        <td>18.2</td>
+                                        <td>58.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M12</td>
+                                        <td>1.75</td>
+                                        <td>85</td>
+                                        <td>26.1</td>
+                                        <td>84.3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M16</td>
+                                        <td>2.0</td>
+                                        <td>210</td>
+                                        <td>47.5</td>
+                                        <td>157</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Practical Tools -->
+                    <div id="practicalView" class="hidden">
+                        <div class="tool-selector">
+                            <div class="tool-option active" onclick="showTool('screwdriverMatch')">Screwdriver Match
+                            </div>
+                            <div class="tool-option" onclick="showTool('wrenchConversion')">Wrench Conversion</div>
+                            <div class="tool-option" onclick="showTool('cableCalculator')">Cable Calculator</div>
+                        </div>
+
+                        <div id="screwdriverMatch" class="tool-content">
+                            <h3>Screwdriver Match Tool</h3>
+                            <p>Find the right screwdriver for your screw type</p>
+                            <div class="input-group">
+                                <label for="screwType">Screw Type</label>
+                                <select id="screwType">
+                                    <option value="phillips">Phillips</option>
+                                    <option value="flat">Flat/Slot</option>
+                                    <option value="torx">Torx</option>
+                                    <option value="allen">Allen/Hex</option>
+                                    <option value="robertson">Robertson/Square</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="screwSize">Screw Size</label>
+                                <select id="screwSize">
+                                    <option value="#0">#0 (1.5mm)</option>
+                                    <option value="#1">#1 (2mm)</option>
+                                    <option value="#2">#2 (2.5mm)</option>
+                                    <option value="#3">#3 (3mm)</option>
+                                    <option value="#4">#4 (4mm)</option>
+                                </select>
+                            </div>
+                            <button onclick="findScrewdriver()">Find Screwdriver</button>
+                            <div class="result">
+                                <h3>Recommended Screwdriver:</h3>
+                                <p id="screwdriverResult">-</p>
+                            </div>
+
+                            <h4>Screwdriver Compatibility Table</h4>
+                            <table class="screw-table">
+                                <thead>
+                                    <tr>
+                                        <th>Screw Size</th>
+                                        <th>Phillips</th>
+                                        <th>Flat Head</th>
+                                        <th>Torx</th>
+                                        <th>Allen</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>M2</td>
+                                        <td>PH0</td>
+                                        <td>2mm</td>
+                                        <td>T6</td>
+                                        <td>1.5mm</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M2.5</td>
+                                        <td>PH1</td>
+                                        <td>2.5mm</td>
+                                        <td>T8</td>
+                                        <td>2mm</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M3</td>
+                                        <td>PH1</td>
+                                        <td>3mm</td>
+                                        <td>T10</td>
+                                        <td>2.5mm</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M4</td>
+                                        <td>PH2</td>
+                                        <td>4mm</td>
+                                        <td>T15</td>
+                                        <td>3mm</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M5</td>
+                                        <td>PH2</td>
+                                        <td>5mm</td>
+                                        <td>T20</td>
+                                        <td>4mm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="wrenchConversion" class="tool-content hidden">
+                            <h3>Wrench Conversion</h3>
+                            <p>Convert between metric and imperial wrench sizes</p>
+                            <div class="calculator">
+                                <div class="input-group">
+                                    <label for="wrenchSize">Wrench Size</label>
+                                    <input type="number" id="wrenchSize" value="10" step="0.5">
+                                </div>
+                                <div class="input-group">
+                                    <label for="wrenchUnit">Unit</label>
+                                    <select id="wrenchUnit">
+                                        <option value="metric">Metric (mm)</option>
+                                        <option value="imperial">Imperial (inches)</option>
+                                    </select>
+                                </div>
+                                <button onclick="convertWrench()">Convert</button>
+                                <div class="result">
+                                    <h3>Conversion Result:</h3>
+                                    <p id="wrenchResult">-</p>
+                                </div>
+                            </div>
+
+                            <h4>Common Wrench Conversions</h4>
+                            <table class="screw-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric (mm)</th>
+                                        <th>Imperial (inches)</th>
+                                        <th>Nearest Fraction</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>6mm</td>
+                                        <td>0.236"</td>
+                                        <td>15/64"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8mm</td>
+                                        <td>0.315"</td>
+                                        <td>5/16"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10mm</td>
+                                        <td>0.394"</td>
+                                        <td>13/32"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13mm</td>
+                                        <td>0.512"</td>
+                                        <td>1/2"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17mm</td>
+                                        <td>0.669"</td>
+                                        <td>11/16"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="cableCalculator" class="tool-content hidden">
+                            <h3>Cable Calculator</h3>
+                            <p>Calculate required cable cross-section based on current</p>
+                            <div class="calculator">
+                                <div class="input-group">
+                                    <label for="cableCurrent">Current (A)</label>
+                                    <input type="number" id="cableCurrent" value="10">
+                                </div>
+                                <div class="input-group">
+                                    <label for="cableVoltage">Voltage (V)</label>
+                                    <input type="number" id="cableVoltage" value="230">
+                                </div>
+                                <div class="input-group">
+                                    <label for="cableLength">Cable Length (m)</label>
+                                    <input type="number" id="cableLength" value="10">
+                                </div>
+                                <div class="input-group">
+                                    <label for="cableMaterial">Cable Material</label>
+                                    <select id="cableMaterial">
+                                        <option value="copper">Copper</option>
+                                        <option value="aluminum">Aluminum</option>
+                                    </select>
+                                </div>
+                                <button onclick="calculateCable()">Calculate</button>
+                                <div class="result">
+                                    <h3>Cable Calculation Results:</h3>
+                                    <p id="cableSection">Required Cross-section: -</p>
+                                    <p id="cablePower">Power: -</p>
+                                    <p id="cableVoltageDrop">Voltage Drop: -</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Engineering Formulas -->
+                    <div id="formulasView" class="hidden">
+                        <div class="tool-selector">
+                            <div class="tool-option active" onclick="showTool('strengthFormulas')">Strength Formulas
+                            </div>
+                            <div class="tool-option" onclick="showTool('thermodynamics')">Thermodynamics</div>
+                            <div class="tool-option" onclick="showTool('electricalFormulas')">Electrical Formulas</div>
+                        </div>
+
+                        <div id="strengthFormulas" class="tool-content">
+                            <h3>Strength of Materials Formulas</h3>
+                            <div class="formula-list">
+                                <div class="formula-item">
+                                    <h4>Stress (σ)</h4>
+                                    <p><strong>σ = F / A</strong></p>
+                                    <p>Where F is force (N) and A is cross-sectional area (m²)</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Strain (ε)</h4>
+                                    <p><strong>ε = ΔL / L</strong></p>
+                                    <p>Where ΔL is change in length (m) and L is original length (m)</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Young's Modulus (E)</h4>
+                                    <p><strong>E = σ / ε</strong></p>
+                                    <p>Relationship between stress and strain</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Beam Deflection</h4>
+                                    <p><strong>δ = (F × L³) / (3 × E × I)</strong></p>
+                                    <p>For cantilever beam with end load</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Bending Stress</h4>
+                                    <p><strong>σ = (M × y) / I</strong></p>
+                                    <p>Where M is bending moment, y is distance from neutral axis, I is moment of
+                                        inertia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="thermodynamics" class="tool-content hidden">
+                            <h3>Thermodynamics Formulas</h3>
+                            <div class="formula-list">
+                                <div class="formula-item">
+                                    <h4>First Law of Thermodynamics</h4>
+                                    <p><strong>ΔU = Q - W</strong></p>
+                                    <p>Where ΔU is change in internal energy, Q is heat added, W is work done</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Ideal Gas Law</h4>
+                                    <p><strong>PV = nRT</strong></p>
+                                    <p>Where P is pressure, V is volume, n is moles, R is gas constant, T is temperature
+                                    </p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Heat Transfer</h4>
+                                    <p><strong>Q = m × c × ΔT</strong></p>
+                                    <p>Where m is mass, c is specific heat capacity, ΔT is temperature change</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Efficiency</h4>
+                                    <p><strong>η = (Work Output) / (Heat Input)</strong></p>
+                                    <p>Thermal efficiency of heat engines</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Entropy Change</h4>
+                                    <p><strong>ΔS = ∫(dQ/T)</strong></p>
+                                    <p>For reversible processes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="electricalFormulas" class="tool-content hidden">
+                            <h3>Electrical Engineering Formulas</h3>
+                            <div class="formula-list">
+                                <div class="formula-item">
+                                    <h4>Ohm's Law</h4>
+                                    <p><strong>V = I × R</strong></p>
+                                    <p>Where V is voltage (V), I is current (A), R is resistance (Ω)</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Power</h4>
+                                    <p><strong>P = V × I</strong></p>
+                                    <p>Electrical power in watts</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Resistance</h4>
+                                    <p><strong>R = ρ × L / A</strong></p>
+                                    <p>Where ρ is resistivity, L is length, A is cross-sectional area</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Capacitance</h4>
+                                    <p><strong>C = Q / V</strong></p>
+                                    <p>Where C is capacitance, Q is charge, V is voltage</p>
+                                </div>
+                                <div class="formula-item">
+                                    <h4>Inductive Reactance</h4>
+                                    <p><strong>X<sub>L</sub> = 2πfL</strong></p>
+                                    <p>Where f is frequency, L is inductance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Engineering Pocket &copy; 2025 - All-in-One Engineering Toolkit</p>
+            <p>İnönü University IEEE Student Branch Computer Society Committee</p>
+        </footer>
+    </div>
+
+    <script>
+        // Show category function
+        function showCategory(category) {
+            // Hide all views
+            document.getElementById('defaultView').classList.add('hidden');
+            document.getElementById('calculationsView').classList.add('hidden');
+            document.getElementById('tablesView').classList.add('hidden');
+            document.getElementById('practicalView').classList.add('hidden');
+            document.getElementById('formulasView').classList.add('hidden');
+
+            // Show selected view
+            document.getElementById(category + 'View').classList.remove('hidden');
+
+            // Update workspace title
+            const titles = {
+                'calculations': 'Calculation Tools',
+                'tables': 'Technical Tables',
+                'practical': 'Practical Tools',
+                'formulas': 'Engineering Formulas'
+            };
+            document.getElementById('workspaceTitle').textContent = titles[category];
+
+            // Reset to first tool in category
+            const firstTool = document.querySelector(`#${category}View .tool-option`);
+            if (firstTool) {
+                showTool(firstTool.getAttribute('onclick').split("'")[1]);
+            }
+        }
+
+        // Show tool function
+        function showTool(toolId) {
+            // Remove active class from all tool options in current category
+            const activeView = document.querySelector('.workspace-content > div:not(.hidden)');
+            const toolOptions = activeView.querySelectorAll('.tool-option');
+            toolOptions.forEach(option => option.classList.remove('active'));
+
+            // Add active class to selected tool option
+            event.target.classList.add('active');
+
+            // Hide all tool contents in current category
+            const toolContents = activeView.querySelectorAll('.tool-content');
+            toolContents.forEach(content => content.classList.add('hidden'));
+
+            // Show selected tool content
+            document.getElementById(toolId).classList.remove('hidden');
+        }
+
+        // Unit conversion functionality
+        const unitOptions = {
+            length: [
+                { name: 'Millimeters', value: 'mm', factor: 0.001 },
+                { name: 'Centimeters', value: 'cm', factor: 0.01 },
+                { name: 'Meters', value: 'm', factor: 1 },
+                { name: 'Kilometers', value: 'km', factor: 1000 },
+                { name: 'Inches', value: 'in', factor: 0.0254 },
+                { name: 'Feet', value: 'ft', factor: 0.3048 },
+                { name: 'Yards', value: 'yd', factor: 0.9144 },
+                { name: 'Miles', value: 'mi', factor: 1609.34 }
+            ],
+            area: [
+                { name: 'Square Millimeters', value: 'mm²', factor: 0.000001 },
+                { name: 'Square Centimeters', value: 'cm²', factor: 0.0001 },
+                { name: 'Square Meters', value: 'm²', factor: 1 },
+                { name: 'Hectares', value: 'ha', factor: 10000 },
+                { name: 'Square Inches', value: 'in²', factor: 0.00064516 },
+                { name: 'Square Feet', value: 'ft²', factor: 0.092903 },
+                { name: 'Square Yards', value: 'yd²', factor: 0.836127 },
+                { name: 'Acres', value: 'ac', factor: 4046.86 }
+            ],
+            volume: [
+                { name: 'Milliliters', value: 'ml', factor: 0.000001 },
+                { name: 'Liters', value: 'l', factor: 0.001 },
+                { name: 'Cubic Meters', value: 'm³', factor: 1 },
+                { name: 'Cubic Inches', value: 'in³', factor: 0.0000163871 },
+                { name: 'Cubic Feet', value: 'ft³', factor: 0.0283168 },
+                { name: 'Gallons (US)', value: 'gal', factor: 0.00378541 },
+                { name: 'Gallons (UK)', value: 'gal UK', factor: 0.00454609 }
+            ],
+            temperature: [
+                { name: 'Celsius', value: '°C' },
+                { name: 'Fahrenheit', value: '°F' },
+                { name: 'Kelvin', value: 'K' }
+            ],
+            pressure: [
+                { name: 'Pascals', value: 'Pa', factor: 1 },
+                { name: 'Kilopascals', value: 'kPa', factor: 1000 },
+                { name: 'Megapascals', value: 'MPa', factor: 1000000 },
+                { name: 'Bars', value: 'bar', factor: 100000 },
+                { name: 'PSI', value: 'psi', factor: 6894.76 },
+                { name: 'Atmospheres', value: 'atm', factor: 101325 }
+            ]
+        };
+
+        // Populate unit dropdowns
+        document.getElementById('conversionType').addEventListener('change', function () {
+            const type = this.value;
+            const fromUnit = document.getElementById('fromUnit');
+            const toUnit = document.getElementById('toUnit');
+
+            // Clear previous options
+            fromUnit.innerHTML = '';
+            toUnit.innerHTML = '';
+
+            // Add new options
+            unitOptions[type].forEach(unit => {
+                const fromOption = document.createElement('option');
+                fromOption.value = unit.value;
+                fromOption.textContent = unit.name;
+                fromUnit.appendChild(fromOption);
+
+                const toOption = document.createElement('option');
+                toOption.value = unit.value;
+                toOption.textContent = unit.name;
+                toUnit.appendChild(toOption);
+            });
+
+            // Set default selections
+            if (type === 'temperature') {
+                fromUnit.value = '°C';
+                toUnit.value = '°F';
+            } else {
+                fromUnit.selectedIndex = 0;
+                toUnit.selectedIndex = 1;
+            }
+        });
+
+        // Initialize with length units
+        document.getElementById('conversionType').dispatchEvent(new Event('change'));
+
+        // Convert units function
+        function convertUnits() {
+            const type = document.getElementById('conversionType').value;
+            const fromValue = parseFloat(document.getElementById('fromValue').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+
+            if (isNaN(fromValue)) {
+                document.getElementById('conversionResult').textContent = 'Please enter a valid number';
+                return;
+            }
+
+            let result;
+
+            if (type === 'temperature') {
+                // Temperature conversion
+                if (fromUnit === '°C' && toUnit === '°F') {
+                    result = (fromValue * 9 / 5) + 32;
+                } else if (fromUnit === '°F' && toUnit === '°C') {
+                    result = (fromValue - 32) * 5 / 9;
+                } else if (fromUnit === '°C' && toUnit === 'K') {
+                    result = fromValue + 273.15;
+                } else if (fromUnit === 'K' && toUnit === '°C') {
+                    result = fromValue - 273.15;
+                } else if (fromUnit === '°F' && toUnit === 'K') {
+                    result = (fromValue - 32) * 5 / 9 + 273.15;
+                } else if (fromUnit === 'K' && toUnit === '°F') {
+                    result = (fromValue - 273.15) * 9 / 5 + 32;
+                } else {
+                    result = fromValue; // Same unit
+                }
+            } else {
+                // Other conversions
+                const fromFactor = unitOptions[type].find(u => u.value === fromUnit).factor;
+                const toFactor = unitOptions[type].find(u => u.value === toUnit).factor;
+
+                // Convert to base unit first, then to target unit
+                const baseValue = fromValue * fromFactor;
+                result = baseValue / toFactor;
+            }
+
+            document.getElementById('conversionResult').textContent =
+                `${fromValue} ${fromUnit} = ${result.toFixed(6)} ${toUnit}`;
+        }
+
+        // Beam Calculator
+        function calculateBeam() {
+            const length = parseFloat(document.getElementById('beamLength').value);
+            const load = parseFloat(document.getElementById('beamLoad').value) * 1000; // Convert to N
+            const material = document.getElementById('beamMaterial').value;
+
+            // Material properties
+            const E = material === 'steel' ? 200e9 : material === 'aluminum' ? 69e9 : 30e9; // Pa
+            const yieldStrength = material === 'steel' ? 250e6 : material === 'aluminum' ? 276e6 : 30e6; // Pa
+
+            // For simply supported beam with central load
+            const deflection = (load * Math.pow(length, 3)) / (48 * E * 8.33e-6); // Using fixed I for simplicity
+            const maxMoment = (load * length) / 4;
+            const maxStress = maxMoment / 8.33e-6; // Using fixed section modulus
+
+            const safetyFactor = yieldStrength / maxStress;
+
+            document.getElementById('beamDeflection').textContent = `Deflection: ${(deflection * 1000).toFixed(2)} mm`;
+            document.getElementById('beamStress').textContent = `Max Stress: ${(maxStress / 1e6).toFixed(2)} MPa`;
+            document.getElementById('beamSafety').textContent = `Safety Factor: ${safetyFactor.toFixed(2)}`;
+        }
+
+        // Stress Analysis
+        function calculateStress() {
+            const force = parseFloat(document.getElementById('forceInput').value);
+            const area = parseFloat(document.getElementById('areaInput').value) / 1e6; // Convert to m²
+            const yieldStrength = parseFloat(document.getElementById('materialStrength').value) * 1e6; // Convert to Pa
+
+            const stress = force / area;
+            const strain = stress / 200e9; // Assuming steel (E=200 GPa)
+            const safetyFactor = yieldStrength / stress;
+
+            document.getElementById('stressResult').textContent = `Stress: ${(stress / 1e6).toFixed(2)} MPa`;
+            document.getElementById('strainResult').textContent = `Strain: ${(strain * 1000).toFixed(4)} mm/m`;
+            document.getElementById('safetyResult').textContent = `Safety Factor: ${safetyFactor.toFixed(2)}`;
+        }
+
+        // Screwdriver Match
+        function findScrewdriver() {
+            const screwType = document.getElementById('screwType').value;
+            const screwSize = document.getElementById('screwSize').value;
+
+            const recommendations = {
+                phillips: { '#0': 'PH0', '#1': 'PH1', '#2': 'PH1', '#3': 'PH2', '#4': 'PH2' },
+                flat: { '#0': '1.5mm', '#1': '2mm', '#2': '2.5mm', '#3': '3mm', '#4': '4mm' },
+                torx: { '#0': 'T6', '#1': 'T8', '#2': 'T10', '#3': 'T15', '#4': 'T20' },
+                allen: { '#0': '1.5mm', '#1': '2mm', '#2': '2.5mm', '#3': '3mm', '#4': '4mm' },
+                robertson: { '#0': '#0', '#1': '#1', '#2': '#2', '#3': '#3', '#4': '#4' }
+            };
+
+            const result = recommendations[screwType][screwSize];
+            document.getElementById('screwdriverResult').textContent =
+                `${result} ${screwType.charAt(0).toUpperCase() + screwType.slice(1)} Screwdriver`;
+        }
+
+        // Wrench Conversion
+        function convertWrench() {
+            const size = parseFloat(document.getElementById('wrenchSize').value);
+            const unit = document.getElementById('wrenchUnit').value;
+
+            let result;
+            if (unit === 'metric') {
+                // Convert mm to inches
+                result = size * 0.0393701;
+                document.getElementById('wrenchResult').textContent =
+                    `${size} mm = ${result.toFixed(3)} inches (≈ ${findNearestFraction(result)})`;
+            } else {
+                // Convert inches to mm
+                result = size * 25.4;
+                document.getElementById('wrenchResult').textContent =
+                    `${size} inches = ${result.toFixed(2)} mm`;
+            }
+        }
+
+        function findNearestFraction(decimal) {
+            const fractions = [
+                { decimal: 0.0625, fraction: '1/16"' },
+                { decimal: 0.125, fraction: '1/8"' },
+                { decimal: 0.1875, fraction: '3/16"' },
+                { decimal: 0.25, fraction: '1/4"' },
+                { decimal: 0.3125, fraction: '5/16"' },
+                { decimal: 0.375, fraction: '3/8"' },
+                { decimal: 0.4375, fraction: '7/16"' },
+                { decimal: 0.5, fraction: '1/2"' },
+                { decimal: 0.5625, fraction: '9/16"' },
+                { decimal: 0.625, fraction: '5/8"' },
+                { decimal: 0.6875, fraction: '11/16"' },
+                { decimal: 0.75, fraction: '3/4"' },
+                { decimal: 0.8125, fraction: '13/16"' },
+                { decimal: 0.875, fraction: '7/8"' },
+                { decimal: 0.9375, fraction: '15/16"' },
+                { decimal: 1.0, fraction: '1"' }
+            ];
+
+            let closest = fractions[0];
+            for (const fraction of fractions) {
+                if (Math.abs(fraction.decimal - decimal) < Math.abs(closest.decimal - decimal)) {
+                    closest = fraction;
+                }
+            }
+
+            return closest.fraction;
+        }
+
+        // Cable Calculator
+        function calculateCable() {
+            const current = parseFloat(document.getElementById('cableCurrent').value);
+            const voltage = parseFloat(document.getElementById('cableVoltage').value);
+            const length = parseFloat(document.getElementById('cableLength').value);
+            const material = document.getElementById('cableMaterial').value;
+
+            const resistivity = material === 'copper' ? 1.68e-8 : 2.82e-8; // Ω·m
+            const maxCurrentDensity = 4; // A/mm²
+
+            const requiredSection = current / maxCurrentDensity;
+            const power = current * voltage;
+            const resistance = (resistivity * length * 2) / (requiredSection * 1e-6); // Round trip
+            const voltageDrop = current * resistance;
+
+            document.getElementById('cableSection').textContent =
+                `Required Cross-section: ${requiredSection.toFixed(2)} mm²`;
+            document.getElementById('cablePower').textContent =
+                `Power: ${(power / 1000).toFixed(2)} kW`;
+            document.getElementById('cableVoltageDrop').textContent =
+                `Voltage Drop: ${voltageDrop.toFixed(2)} V (${((voltageDrop / voltage) * 100).toFixed(1)}%)`;
+        }
+    </script>
+</body>
+
+</html>
